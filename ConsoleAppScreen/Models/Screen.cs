@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -18,9 +18,7 @@ namespace ConsoleAppScreen.Models
         /// <param name="sign">A téglalap rajzolásához használt karakter</param>
         static public void DrawRectangle(byte x, byte y, byte width, byte height, char sign = '*')
         {
-            // TODO : (Petra) Téglalap rajzolásának implementációja a képernyőn
- 
-
+            // TODO : (Jancsi) Téglalap rajzolásának implementációja a képernyőn
         }
 
         /// <summary>
@@ -57,8 +55,9 @@ namespace ConsoleAppScreen.Models
         /// <returns>A szöveg középre igazított változata</returns>
         static public string AlignTextCenter(string text, int width)
         {
-            // TODO : (Juliska) Szöveg középre igazításának implementációja
-            throw new NotImplementedException();
+            // TODO : (Roli) Szöveg középre igazításának implementációja
+            Console.SetCursorPosition(width, 0);
+            return text;
         }
 
         /// <summary>
@@ -69,7 +68,7 @@ namespace ConsoleAppScreen.Models
         /// <returns>A két szöveg karaktereinek keverésével elkészített szöveg</returns>
         public static string MixedStrings(string textA, string textB)
         {
-            // TODO : (Jancsi) Két szöveg keverésének implementációja
+            // TODO : (Roli) Két szöveg keverésének implementációja
             // 1. példa:
             // textA = "Hello"
             // textB = "World"
@@ -79,10 +78,23 @@ namespace ConsoleAppScreen.Models
             // textA = "abcd"
             // textB = "12345"
             // Kimenet: a1b2c3d45
-            throw new NotImplementedException();
+            StringBuilder sb = new StringBuilder();
+            int max_hossz = Math.Max(textA.Length, textB.Length);
+            for (int i = 0; i < max_hossz; i++)
+            {
+                if (i < max_hossz)
+                {
+                    sb.Append(textA[i]);
+                }
+                if (i < max_hossz)
+                {
+                    sb.Append(textB[i]);
+                }
+            }
+            return sb.ToString();
         }
 
-        // TODO : (Juliska) Két szöveg ismételt váltakozásának implementációja
+        // TODO : (Roli) Két szöveg ismételt váltakozásának implementációja
         /// <summary>
         /// Egymás után váltakozva szereplő szövegeket fűz egybe.
         /// </summary>
@@ -98,7 +110,12 @@ namespace ConsoleAppScreen.Models
             // iteration = 3
             // Kimenet: HiThereHiThereHiThere
 
-            throw new NotImplementedException();
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < iteration; i++)
+            {
+                sb.Append($"{textA}{textB}");
+            }
+            return sb.ToString();
         }
     }
 }
