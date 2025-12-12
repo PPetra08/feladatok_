@@ -18,8 +18,23 @@ namespace ConsoleAppScreen.Models
         /// <param name="sign">A téglalap rajzolásához használt karakter</param>
         static public void DrawRectangle(byte x, byte y, byte width, byte height, char sign = '*')
         {
-            // TODO : (Jancsi) Téglalap rajzolásának implementációja a képernyőn
-        }
+            // TODO : (Petra) Téglalap rajzolásának implementációja a képernyőn
+            for (int i = 0; i < height; i++)
+            {
+                Console.SetCursorPosition(x, y + i);
+                for (int j = 0; j < width; j++)
+                {
+                    if (i == 0 || i == height - 1 || j == 0 || j == width - 1)
+                    {
+                        Console.Write(sign);
+                    }
+                    else
+                    {
+                        Console.Write(' ');
+                    }
+                }
+            }
+        }  
 
         /// <summary>
         /// Kitöltött téglalap rajzolása a képernyőn a megadott koordináták és méretek alapján.
@@ -31,7 +46,15 @@ namespace ConsoleAppScreen.Models
         /// <param name="sign">A kitöltéshez használt karakter</param>
         static public void FillRectangle(byte x, byte y, byte width, byte height, char sign = '■')
         {
-            // TODO : (Juliska) Kitöltött téglalap rajzolásának implementációja a képernyőn
+            // TODO : (Petra) Kitöltött téglalap rajzolásának implementációja a képernyőn
+            for (int i = 0; i < height; i++)
+            {
+                Console.SetCursorPosition(x, y + i);
+                for (int j = 0; j < width; j++)
+                {
+                    Console.Write(sign);
+                }
+            }
         }
 
         /// <summary>
@@ -44,7 +67,7 @@ namespace ConsoleAppScreen.Models
         /// <param name="sign">A vonal rajzolásához használt karakter</param>
         static public void DrawLine(byte x1, byte y1, byte x2, byte y2, char sign = '*')
         {
-            // TODO : (jancsi) Vonal rajzolásának implementációja a képernyőn
+            // TODO : (Petra) Vonal rajzolásának implementációja a képernyőn
         }
 
         /// <summary>
